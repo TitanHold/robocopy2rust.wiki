@@ -74,7 +74,7 @@ robocopy2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 7-crate dependency graph, `RobocopyJob` data model, Windows quoting engine, live streaming runner, and persistence store.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust 2024 toolchain setup, Linux/Windows/macOS dependencies, the 23-test suite (including real host `robocopy.exe` tests), GitHub Actions CI, and Release workflows.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.88+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, the 24-test suite (including real host `robocopy.exe` tests), GitHub Actions CI, `cargo-deny`, Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest/resources, live console relay, batch queue, and Iced/WinSafe parity matrix.

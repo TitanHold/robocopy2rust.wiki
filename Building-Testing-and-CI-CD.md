@@ -48,25 +48,25 @@ cargo build --workspace --release
 
 ---
 
-## Automated Test Coverage (23 Workspace Tests)
+## Automated Test Coverage (24 Workspace Tests)
 
-All 23 tests pass cleanly (`cargo test --workspace`) across the 7 crates:
+All 24 tests pass cleanly (`cargo test --workspace`) across the 7 crates:
 
 | Crate | Count | Verified Behaviors |
 | :--- | :---: | :--- |
-| **`robocopy2rust-core`** | **10** | Path normalization (preserving `C:\` & UNC roots), `CommandLineToArgvW` backslash-doubling quoting, ordered `/MIR` + `/XF` + `/XD` formatting, complex CLI round-trip parsing, UTF-8 & UTF-16LE `.rcj` round-trip, `[KMGTP]` size token parsing, all `0..=16` exit codes, all 8 presets passing validation cleanly, `/MT` incompatibility & nested-path validation detection, atomic `ProfileStore` CRUD |
+| **`robocopy2rust-core`** | **11** | Path normalization (preserving `C:\` & UNC roots), `CommandLineToArgvW` backslash-doubling quoting, ordered `/MIR` + `/XF` + `/XD` formatting, complex CLI round-trip parsing, UTF-8 & UTF-16LE `.rcj` round-trip, `[KMGTP]` size token parsing, lowercase hex encoding (`encode_hex_lower`), all `0..=16` exit codes, all 8 presets passing validation cleanly, `/MT` incompatibility & nested-path validation detection, atomic `ProfileStore` CRUD |
 | **`robocopy2rust-mcp`** | **3** | JSON-RPC `initialize` (`2024-11-05`) & `tools/list` returning 9 tools, `robocopy2rust_run` blocking destructive `/MIR` without `confirm_destructive=true`, **`mcp_dry_run_executes_real_robocopy_safely`** (Windows live `robocopy.exe /L` check confirming files are not copied) |
 | **`robocopy2rust-cli`** | **3** | `Cli::try_parse_from` parsing across `gui --iced` & `build`, `assemble_job` preset loading + CLI override precedence, destructive `run --mirror` refusal when `--yes` is omitted |
 | **`robocopy2rust-runner`** | **2** | Real Robocopy log-line & suffixed byte summary parsing, **`executes_real_robocopy_copy_sync_dryrun_and_mirror`** (real Windows `robocopy.exe` executing `/L` dry-run → copy exit `1` → synced exit `0` → extra exit `2` → `/MIR` purge) |
 | **`robocopy2rust-report`** | **1** | Legacy log parsing (`/L` dry-run detection, summary counts) & full offline `html`/`json`/`md` bundle emission verified free of remote CDNs or external `<script src=>` |
-| **`robocopy2rust-win32`** | **2** | CLI launch argument + positional `.rcj` parsing, `Win32State` preset application preserving Source/Destination paths |
-| **`robocopy2rust-iced`** | **2** | Preset path preservation & destructive modal guard activation, raw command import + batch queue add/duplicate/remove actions |
+| **`robocopy2rust-win32`** | **2** | CLI launch argument + positional `.rcj` parsing, `Win32State` preset application preserving Source/Destination paths (plus embedded `app.ico` icon & PerMonitorV2 manifest) |
+| **`robocopy2rust-iced`** | **2** | Preset path preservation & destructive modal guard activation, raw command import + batch queue add/duplicate/remove actions (plus embedded `icon_32x32.rgba` window icon) |
 
 *(Windows-only real `robocopy.exe` tests in `runner` and `mcp` are gated with `#[cfg(windows)]` so Linux and macOS CI runs cleanly.)*
 
 ---
 
-## GitHub Actions CI, CodeQL & Release Automation
+## GitHub Actions CI, CodeQL, `cargo-deny` & Release Automation
 
 ### Continuous Integration ([.github/workflows/ci.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/ci.yml))
 Triggered on every `push` and `pull_request` to `main` across **`ubuntu-latest`**, **`windows-latest`**, and **`macos-latest`** (alongside automated GitHub **CodeQL** security scanning on `main`):
@@ -75,13 +75,11 @@ Triggered on every `push` and `pull_request` to `main` across **`ubuntu-latest`*
 3. `cargo clippy --workspace --all-targets -- -D warnings`
 4. `cargo test --workspace --verbose`
 5. `cargo build --workspace --release`
+6. **`deny` job (`EmbarkStudios/cargo-deny-action@v2`):** Enforces `deny.toml` (`check advisories licenses sources`) on every push and PR.
 
-### Multi-Platform Release Pipeline ([.github/workflows/release.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/release.yml))
-Triggered on `v*` git tags or manual `workflow_dispatch`:
-- **`x86_64-pc-windows-msvc` (`.zip`)**: Packages `robocopy2rust.exe`, `robocopy2rust-win32.exe`, `robocopy2rust-iced.exe`, `robocopy2rust-mcp.exe`, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`.
-- **`x86_64-unknown-linux-gnu` (`.tar.gz`)**: Packages `robocopy2rust`, `robocopy2rust-iced`, `robocopy2rust-mcp`, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`.
-- **`aarch64-apple-darwin` & `x86_64-apple-darwin` (`.tar.gz`)**: Packages `robocopy2rust`, `robocopy2rust-iced`, `robocopy2rust-mcp`, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`.
-- **Checksums & Publishing**: Generates per-target `.sha256` files plus consolidated `SHA256SUMS.txt` and publishes assets via `softprops/action-gh-release@v2`.
+### Multi-Platform Release Pipeline & Distribution (`packaging/`)
+- **Workflow ([.github/workflows/release.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/release.yml)):** Triggered on `v*` tags or manual `workflow_dispatch`; packages **`x86_64-pc-windows-msvc`** (`.zip`), **`x86_64-unknown-linux-gnu`** (`.tar.gz`), **`aarch64-apple-darwin`** (`.tar.gz`), and **`x86_64-apple-darwin`** (`.tar.gz`), each bundling binaries, `README.md`, `LICENSE`, `NOTICE`, and `CHANGELOG.md` alongside per-archive `.sha256` and consolidated `SHA256SUMS.txt` via `softprops/action-gh-release@v3`.
+- **Published Release:** [`v0.1.0`](https://github.com/adpaolucci/robocopy2rust/releases/tag/v0.1.0) is live with verified checksums and ready-to-submit **WinGet** & **Homebrew** manifests under [`packaging/`](https://github.com/adpaolucci/robocopy2rust/tree/main/packaging).
 
 ---
 
