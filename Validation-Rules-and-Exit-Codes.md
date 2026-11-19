@@ -58,9 +58,9 @@ Unlike conventional POSIX/Windows utilities where `1` indicates failure, Microso
 | **`6`** | `0x02 \| 0x04` | `true` | `6 - Extra + Mismatches` | `SuccessWithNotices` |
 | **`7`** | `0x01 \| 0x02 \| 0x04` | `true` | `7 - Copied + Extra + Mismatches` | `SuccessWithNotices` |
 | **`8`** | `0x08` | `false` | `8 - Copy Failures` | `CopyError` |
-| **`9..=15`** | Includes `0x08` | `false` | `<code > - Error (Bitmask)` | `CopyError` |
+| **`9..=15`** | Includes `0x08` | `false` | `<code> - Error (Bitmask)` | `CopyError` |
 | **`16`** | `0x10` | `false` | `16 - Fatal Error` | `FatalError` |
-| **`> 31`** | Non-standard OS bits (`!0x1F`) | `false` | `<code > - Error (Bitmask)` | `FatalError` |
+| **`> 31`** | Non-standard OS bits (`!0x1F`) | `false` | `<code> - Error (Bitmask)` | `FatalError` |
 
 ### Normalized vs. Raw Exit Behavior
 - **`robocopy2rust dry-run` / `run` (Default):** Returns exit code `0` to the calling shell whenever Robocopy returns `0..=7` (`res.exit_info.is_success`), and returns non-zero (`res.exit_code.max(1)`) on `>= 8` or cancellation (`-1` → `1`). This makes `robocopy2rust` natively safe in CI, Task Scheduler, and PowerShell `$ErrorActionPreference = 'Stop'` workflows.
