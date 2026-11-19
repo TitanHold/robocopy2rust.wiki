@@ -5,7 +5,7 @@ Welcome to the official documentation hub for **`robocopy2rust`** — a **100% p
 - **Repository:** <https://github.com/adpaolucci/robocopy2rust>
 - **Ecosystem Hub:** <https://robocopy2rust.guap.ca> (part of the GUAP ecosystem)
 - **Current Version:** `0.1.0` (`Rust 2024 Edition`, requires Rust `1.88+`)
-- **License:** MIT
+- **License:** Apache-2.0
 
 ---
 

@@ -78,7 +78,7 @@ Triggered on every `push` and `pull_request` to `main` across **`ubuntu-latest`*
 
 ### Multi-Platform Release Pipeline ([.github/workflows/release.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/release.yml))
 Triggered on `v*` git tags or manual `workflow_dispatch`:
-- **`x86_64-pc-windows-msvc` (`.zip`)**: Packages `robocopy2rust.exe`, `robocopy2rust-win32.exe`, `robocopy2rust-iced.exe`, `robocopy2rust-mcp.exe`, `README.md`, `LICENSE`, `CHANGELOG.md`.
+- **`x86_64-pc-windows-msvc` (`.zip`)**: Packages `robocopy2rust.exe`, `robocopy2rust-win32.exe`, `robocopy2rust-iced.exe`, `robocopy2rust-mcp.exe`, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`.
 - **`x86_64-unknown-linux-gnu` (`.tar.gz`)**: Packages `robocopy2rust`, `robocopy2rust-iced`, `robocopy2rust-mcp`, docs.
 - **`aarch64-apple-darwin` & `x86_64-apple-darwin` (`.tar.gz`)**: Packages `robocopy2rust`, `robocopy2rust-iced`, `robocopy2rust-mcp`, docs.
 - **Checksums & Publishing**: Generates per-target `.sha256` files plus consolidated `SHA256SUMS.txt` and publishes assets via `softprops/action-gh-release@v2`.
