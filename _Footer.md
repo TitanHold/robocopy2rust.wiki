@@ -1,0 +1,1 @@
+**robocopy2rust** (`v0.1.0`) • GUAP Ecosystem (`guap.ca`) • Rust 2024 Edition • MIT License • [Repository](https://github.com/adpaolucci/robocopy2rust) • [Security Policy](https://github.com/adpaolucci/robocopy2rust/blob/main/SECURITY.md)
