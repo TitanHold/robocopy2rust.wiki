@@ -37,6 +37,8 @@ Windows Server RDP sessions and unaccelerated Hyper-V/VMware/Proxmox consoles of
 ### Retained-Mode CPU Efficiency & Bounded Memory
 - **Near-0% Idle CPU:** `robocopy2rust-win32` runs standard Win32 message dispatch; `robocopy2rust-iced` uses Iced 0.14 reactive rendering and activates its `60 ms` polling subscription **only while `is_running == true`**.
 - **Bounded Log Ring Buffers:** Prevents unbounded RAM growth during multi-million-file Robocopy transfers (`MAX_LOG_LINES = 25_000` in `robocopy2rust-win32`; `MAX_LOG_BUFFER_LINES = 50_000` in `robocopy2rust-iced`).
+- **`#![forbid(unsafe_code)]` Core & Tooling:** `robocopy2rust-core`, `robocopy2rust-runner`, `robocopy2rust-report`, `robocopy2rust-mcp`, `robocopy2rust-cli`, and `robocopy2rust-iced` all compile under `#![forbid(unsafe_code)]`; Win32 `unsafe` windowing FFI is isolated strictly in `robocopy2rust-win32`.
+- **Windows MSVC Exploit Mitigations & SBOM:** Release builds for `x86_64-pc-windows-msvc` inject `-C link-arg=/STACK:16777216 -C control-flow-guard=on -C link-arg=/CETCOMPAT` (16 MiB stack + CFG + CET Shadow Stack), and all release archives embed `SBOM-crates.txt`.
 - **Windows Thread Stack Hardening (`.cargo/config.toml`):** Sets a **16 MiB stack** on both Windows toolchains (`link-arg=/STACK:16777216` on `x86_64-pc-windows-msvc` and `link-arg=-Wl,--stack,16777216` on `x86_64-pc-windows-gnu`) to prevent stack overflow inside complex GUI layouts and deep parser/dialog calls.
 
 ---
@@ -75,7 +77,7 @@ Flags capable of deleting destination or source files — **`/MIR`**, **`/PURGE`
 
 ## 5. Offline Air-Gapped Reports, Atomic Writes & Vulnerability Disclosure
 
-- **XSS-Safe, Zero-Network HTML Reports:** `robocopy2rust-report/src/html.rs` HTML-escapes all file paths, error lines, timestamps, and titles (`&`, `<`, `>`, `"`, `'`) and embeds 100% inline CSS/JavaScript — zero remote fonts, zero CDNs, zero external `<script src=...>`.
+- **XSS-Safe, Zero-Network HTML Reports + Strict CSP:** `robocopy2rust-report/src/html.rs` HTML-escapes all file paths, error lines, timestamps, and titles (`&`, `<`, `>`, `"`, `'`), injects `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">`, and embeds 100% inline CSS/JavaScript — zero remote fonts, zero CDNs, zero external `<script src=...>`.
 - **SHA-256 Log Integrity:** Streams all raw stdout/stderr lines into a SHA-256 hash (`log_sha256`) stored in `RunResult`, JSON, Markdown, and HTML reports.
 - **Atomic Profile & History Persistence:** `ProfileStore` writes JSON payloads to a `.json.tmp` sibling file before renaming over `profiles.json` / `history.json`, preventing file corruption on crash or power loss.
 - **Logging Hygiene:** All `tracing` diagnostics target `stderr` (or `--log-file`) so `stdout` stays uncorrupted for `--json` CLI pipelines and `stdio` JSON-RPC MCP transports.
