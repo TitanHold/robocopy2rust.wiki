@@ -26,11 +26,11 @@
 ### Standalone Binary / Smithery (`smithery.yaml`)
 Using `robocopy2rust-mcp` directly avoids even the subcommand argument (`"command": "robocopy2rust-mcp"`). Notice that `robocopy2rust-mcp` starts reading JSON-RPC requests immediately from `stdin` (it does not accept `--help`), while all diagnostic `tracing` logs go strictly to `stderr` so JSON-RPC `stdout` framing stays pristine.
 
-Supported JSON-RPC methods: `initialize`, `ping`, `tools/list`, `tools/call`, plus notifications `notifications/initialized` and `notifications/cancelled`. Invalid JSON returns `-32700`; unknown methods return `-32601`.
+Supported JSON-RPC methods: `initialize`, `ping`, `tools/list`, `tools/call`, plus notifications `notifications/initialized` and `notifications/cancelled`. Invalid JSON returns `-32700`; missing or non-object `arguments` returns `-32602`; unknown methods or unknown tool names return `-32601`. All 9 tools advertise MCP `2024-11-05` `annotations` (`readOnlyHint` and `destructiveHint`: `6` read-only, `2` non-destructive state/report tools `robocopy2rust_profiles` & `robocopy2rust_report`, and `1` destructive tool `robocopy2rust_run`).
 
 ---
 
-## Exposed Tools (9 Structured Tools)
+## Exposed Tools (9 Structured Tools · 6 RO + 3 Mut)
 
 ### 1. `robocopy2rust_environment`
 Probes the host OS, `robocopy.exe` availability (`C:\Windows\System32\robocopy.exe` first, then `PATH`), resolved executable path, and `ProfileStore` config directory.
