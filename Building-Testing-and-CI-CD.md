@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- **Rust Toolchain:** `1.88+` supporting **Rust 2024 Edition** (`rustfmt` + `clippy` components installed).
+- **Rust Toolchain:** `1.89+` supporting **Rust 2024 Edition** (`rustfmt` + `clippy` components installed).
 - **Windows:** Builds cleanly on both **`x86_64-pc-windows-msvc`** and **`x86_64-pc-windows-gnu`** (ensure `windres` or `x86_64-w64-mingw32-windres` is on `PATH` for GNU resource compilation in `robocopy2rust-win32`).
 - **Linux (`ubuntu-latest` CI baseline):** Install system font/GUI development headers required by `iced` (`wgpu`/`winit`/`fontconfig`) and `rfd` (`gtk3`):
   ```bash
@@ -72,10 +72,11 @@ Triggered on every `push` and `pull_request` to `main` (with workflow `concurren
 2. `cargo clippy --workspace --all-targets -- -D warnings`
 3. `cargo test --workspace --verbose`
 4. `cargo build --workspace --release` *(runs on Linux & Windows; macOS universal binaries built in `release.yml`)*
-5. **`deny` job (`EmbarkStudios/cargo-deny-action@v2`):** Enforces `deny.toml` (`check advisories licenses sources`) on every push and PR.
+5. **`deny` job (`EmbarkStudios/cargo-deny-action@v2`):** Enforces `deny.toml` (`check advisories bans licenses sources`) on every push and PR.
+6. **CodeQL Security Scanning ([.github/workflows/codeql.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/codeql.yml)):** Automated GitHub CodeQL static analysis covering Rust source code and GitHub Actions workflows on pushes, pull requests, and weekly schedules.
 
-### Multi-Platform Release Pipeline & Distribution (`packaging/`)
-- **Workflow ([.github/workflows/release.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/release.yml)):** Triggered on canonical `YYYY.MM.DD-<4-char-sha>` date+hash tags (`[0-9][0-9][0-9][0-9].*`), `v*` tags, or manual `workflow_dispatch`; packages **`x86_64-pc-windows-msvc`** (`.zip`, built with `/STACK:16777216` + CFG + `/CETCOMPAT`), **`x86_64-unknown-linux-gnu`** (`.tar.gz`), **`aarch64-apple-darwin`** (`.tar.gz`), and **`x86_64-apple-darwin`** (`.tar.gz`), each bundling binaries, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`, and `SBOM-crates.txt` (`cargo tree --workspace --locked`) alongside per-archive `.sha256` and consolidated `SHA256SUMS.txt` via `softprops/action-gh-release@v3`.
+### Multi-Platform Policy G10 Release Pipeline & Distribution (`packaging/`)
+- **Workflow ([.github/workflows/release.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/release.yml)):** Governed by **GUAP Policy G10** (`YYYY.MM.DD-<h4 >` UTC date + 4-character lowercase commit SHA Git tags; Cargo SemVer `YYYY.M.D+<h4 >`) or manual `workflow_dispatch` with protected `release-approval` environments; packages **`x86_64-pc-windows-msvc`** (`.zip`, built with `/STACK:16777216` + CFG + `/CETCOMPAT`), **`x86_64-unknown-linux-gnu`** (`.tar.gz`), **`aarch64-apple-darwin`** (`.tar.gz`), and **`x86_64-apple-darwin`** (`.tar.gz`), each bundling binaries, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`, and `SBOM-crates.txt` (`cargo tree --workspace --locked`) alongside per-archive `.sha256` and consolidated `SHA256SUMS.txt` via `softprops/action-gh-release@v3`.
 - **Published Release:** [`v0.1.0`](https://github.com/adpaolucci/robocopy2rust/releases/tag/v0.1.0) is live with verified checksums and ready-to-submit **WinGet** & **Homebrew** manifests under [`packaging/`](https://github.com/adpaolucci/robocopy2rust/tree/main/packaging).
 
 ---

@@ -4,7 +4,7 @@ Welcome to the official documentation hub for **`robocopy2rust`** — a **100% p
 
 - **Repository:** <https://github.com/adpaolucci/robocopy2rust>
 - **Ecosystem Hub:** <https://guap.ca/robocopy2rust/> (part of the GUAP ecosystem)
-- **Current Version:** `0.1.0` (`Rust 2024 Edition`, requires Rust `1.88+`)
+- **Current Version:** `0.1.0` (`Rust 2024 Edition`, requires Rust `1.89+`)
 - **License:** Apache-2.0
 
 ---
@@ -74,7 +74,7 @@ robocopy2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 7-crate dependency graph, `RobocopyJob` data model, Windows quoting engine, live streaming runner, and persistence store.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.88+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, the 28-test suite (including real host `robocopy.exe` tests), GitHub Actions CI, `cargo-deny`, Release workflows, and `packaging/` WinGet/Homebrew manifests.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, the 28-test suite (including real host `robocopy.exe` tests), GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest/resources, live console relay, batch queue, and Iced/WinSafe parity matrix.
