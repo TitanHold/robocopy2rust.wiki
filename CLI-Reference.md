@@ -121,7 +121,7 @@ robocopy2rust env --json
 ```
 
 ### 10. `mcp` — Start `stdio` MCP Server
-Starts the JSON-RPC 2.0 `stdio` Model Context Protocol server (`robocopy2rust_mcp::run_stdio_server()`). Also available standalone as `robocopy2rust-mcp`.
+Starts the JSON-RPC 2.0 `stdio` Model Context Protocol server (`robocopy2rust_mcp::run_stdio_server()`), defaulting to `PolicyMode::ReadOnlyOnly` (`-32003` policy enforcement before `-32602` schema validation) and advertising `capabilities.experimental.guapRollback = true`. Also available standalone as `robocopy2rust-mcp`.
 
 ### 11. `gui` — Launch Desktop GUI
 ```powershell

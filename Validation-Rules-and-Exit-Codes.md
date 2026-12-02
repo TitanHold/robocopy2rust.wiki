@@ -6,7 +6,7 @@
 
 ## Pre-Flight Validation Rules (`validate_job`)
 
-Validation runs continuously in both GUIs, before every `robocopy2rust run`/`dry-run` CLI command, and before MCP tool execution. Any `Error`-severity finding blocks live execution cleanly with remediation guidance.
+Validation runs continuously in both GUIs, before every `robocopy2rust run`/`dry-run` CLI command, and before MCP tool execution. On the MCP server (`robocopy2rust-mcp`), `tools/call` first enforces `PolicyGate` (`-32003` policy denial) and then validates arguments against each tool's `inputSchema` via `guap_mcp::validate_against_schema` (`-32602` invalid params) before `validate_job` runs. Any `Error`-severity finding blocks live execution cleanly with remediation guidance.
 
 | Code | Severity | Condition Triggered | Suggested Remediation |
 | :--- | :--- | :--- | :--- |

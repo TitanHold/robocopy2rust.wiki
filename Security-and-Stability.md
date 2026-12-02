@@ -71,7 +71,7 @@ Flags capable of deleting destination or source files — **`/MIR`**, **`/PURGE`
 | **Win32 GUI (`robocopy2rust-win32`)** | Blocks execution behind a native OS `MessageBox` warning listing the active destructive switches and requiring explicit confirmation. |
 | **Iced GUI (`robocopy2rust-iced`)** | Opens `ActiveModal::ConfirmDestructive` highlighting active switches with a one-click **`Run Dry-Run (/L) Instead`** escape hatch. |
 | **CLI (`robocopy2rust run`)** | Refuses execution unless `--yes` (`-y`) is explicitly passed on the command line. |
-| **MCP Server (`robocopy2rust_run`)** | Refuses execution with an explicit **`SAFETY REFUSAL`** error unless `confirm_destructive: true` is supplied, guiding AI agents to run `robocopy2rust_dry_run` first. |
+| **MCP Server (`robocopy2rust-mcp`)** | `PolicyGate` defaults to `ReadOnlyOnly` (`-32003` `SAFETY REFUSAL` before `-32602` schema validation); `DryRunOnly` requires `dry_run=true`; `AllowMutating` requires `confirm_destructive=true`; `guap/rollback` enforces identical policy + `protected_roots` gates while `robocopy2rust_run` emits `RollbackSnapshot::non_restorable`. |
 
 ---
 

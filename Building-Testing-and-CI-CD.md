@@ -46,19 +46,19 @@ cargo build --workspace --release
 
 ---
 
-## Automated Test Coverage (28 Workspace Tests)
+## Automated Test Coverage
 
-All 28 tests pass cleanly (`cargo test --workspace`) across the 7 crates:
+Workspace tests pass cleanly (`cargo test --workspace`) across all 7 crates:
 
-| Crate | Count | Verified Behaviors |
-| :--- | :---: | :--- |
-| **`robocopy2rust-core`** | **15** | Path normalization (preserving `C:\` & UNC roots), `CommandLineToArgvW` backslash-doubling quoting, ordered `/MIR` + `/XF` + `/XD` formatting, batch/PowerShell script escaping (`%`/`^`/`&`/`\|`/newline neutralization), complex CLI round-trip parsing, `.rcj` drive-root unquoting & UTF-8 / UTF-16LE round-trip, conflicting switch last-wins warnings, `[KMGTP]` size token parsing, lowercase hex encoding (`encode_hex_lower`), all `0..=16` exit codes, all 8 presets passing validation cleanly, `/MT` incompatibility & nested-path validation detection, atomic `ProfileStore` CRUD + corrupt-store preservation & non-ASCII slug hashing |
-| **`robocopy2rust-mcp`** | **3** | JSON-RPC `initialize` (`2024-11-05`) & `tools/list` returning 9 tools, `robocopy2rust_run` blocking destructive `/MIR` without `confirm_destructive=true`, **`mcp_dry_run_executes_real_robocopy_safely`** (Windows live `robocopy.exe /L` check confirming files are not copied) |
-| **`robocopy2rust-cli`** | **3** | `Cli::try_parse_from` parsing across `gui --iced` & `build`, `assemble_job` preset loading + CLI override precedence, destructive `run --mirror` refusal when `--yes` is omitted |
-| **`robocopy2rust-runner`** | **2** | Real Robocopy log-line & suffixed byte summary parsing, **`executes_real_robocopy_copy_sync_dryrun_and_mirror`** (real Windows `robocopy.exe` executing `/L` dry-run → copy exit `1` → synced exit `0` → extra exit `2` → `/MIR` purge) |
-| **`robocopy2rust-report`** | **1** | Legacy log parsing (`/L` dry-run detection, summary counts) & full offline `html`/`json`/`md` bundle emission verified free of remote CDNs or external `<script src=>` |
-| **`robocopy2rust-win32`** | **2** | CLI launch argument + positional `.rcj` parsing, `Win32State` preset application preserving Source/Destination paths (plus embedded `app.ico` icon & PerMonitorV2 manifest) |
-| **`robocopy2rust-iced`** | **2** | Preset path preservation & destructive modal guard activation, raw command import + batch queue add/duplicate/remove actions (plus embedded `icon_32x32.rgba` window icon) |
+| Crate | Verified Behaviors |
+| :--- | :--- |
+| **`robocopy2rust-core`** | Path normalization (preserving `C:\` & UNC roots), `CommandLineToArgvW` backslash-doubling quoting, ordered `/MIR` + `/XF` + `/XD` formatting, batch/PowerShell script escaping (`%`/`^`/`&`/`\|`/newline neutralization), complex CLI round-trip parsing, `.rcj` drive-root unquoting & UTF-8 / UTF-16LE round-trip, conflicting switch last-wins warnings, `[KMGTP]` size token parsing, lowercase hex encoding (`encode_hex_lower`), all `0..=16` exit codes, all 8 presets passing validation cleanly, `/MT` incompatibility & nested-path validation detection, atomic `ProfileStore` CRUD + corrupt-store preservation & non-ASCII slug hashing |
+| **`robocopy2rust-mcp`** | JSON-RPC `initialize` (`2024-11-05`, `capabilities.experimental.guapRollback = true`) & `tools/list` returning 9 tools, `-32003` policy refusal preceding `-32602` schema validation (`validate_against_schema`), `guap/rollback` policy matrix & round-trip restores for `robocopy2rust_profiles` (save new, overwrite, delete) and `robocopy2rust_report` (single file and `all` bundle with custody sidecar), explicit `RollbackSnapshot::non_restorable` for `robocopy2rust_run` (`#[cfg(windows)]` live test + policy rejection `-32602`), and **`mcp_dry_run_executes_real_robocopy_safely`** (Windows live `robocopy.exe /L` check confirming files are not copied) |
+| **`robocopy2rust-cli`** | `Cli::try_parse_from` parsing across `gui --iced` & `build`, `assemble_job` preset loading + CLI override precedence, destructive `run --mirror` refusal when `--yes` is omitted |
+| **`robocopy2rust-runner`** | Real Robocopy log-line & suffixed byte summary parsing, **`executes_real_robocopy_copy_sync_dryrun_and_mirror`** (real Windows `robocopy.exe` executing `/L` dry-run → copy exit `1` → synced exit `0` → extra exit `2` → `/MIR` purge) |
+| **`robocopy2rust-report`** | Legacy log parsing (`/L` dry-run detection, summary counts) & full offline `html`/`json`/`md` bundle emission verified free of remote CDNs or external `<script src=>` |
+| **`robocopy2rust-win32`** | CLI launch argument + positional `.rcj` parsing, `Win32State` preset application preserving Source/Destination paths (plus embedded `app.ico` icon & PerMonitorV2 manifest) |
+| **`robocopy2rust-iced`** | Preset path preservation & destructive modal guard activation, raw command import + batch queue add/duplicate/remove actions (plus embedded `icon_32x32.rgba` window icon) |
 
 *(Windows-only real `robocopy.exe` tests in `runner` and `mcp` are gated with `#[cfg(windows)]` so Linux and macOS CI runs cleanly.)*
 

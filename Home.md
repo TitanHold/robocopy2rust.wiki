@@ -74,7 +74,7 @@ robocopy2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 7-crate dependency graph, `RobocopyJob` data model, Windows quoting engine, live streaming runner, and persistence store.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, the 28-test suite (including real host `robocopy.exe` tests), GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, the workspace test suite (including real host `robocopy.exe` tests and MCP schema/rollback verification), GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest/resources, live console relay, batch queue, and Iced/WinSafe parity matrix.
@@ -86,4 +86,4 @@ robocopy2rust mcp
 - **[Validation Rules & Exit Codes](Validation-Rules-and-Exit-Codes)** — All 16 validation codes (`Error`/`Warning`/`Info`) and complete `0..=16` bitmask exit decoding reference.
 - **[Reports, .rcj & Script Exports](Reports-and-Job-Exports)** — Offline HTML/JSON/Markdown reports, legacy log importer, `.rcj` UTF-8/UTF-16 codec, `.bat`, `.ps1`, and `schtasks`.
 - **[CLI Reference](CLI-Reference)** — Global flags, two-stage Ctrl+C handler, and all 11 subcommands.
-- **[MCP Server Guide](MCP-Server-Guide)** — JSON-RPC 2.0 `stdio` setup (`mcp.json`, Smithery), safe agent workflow, and all 9 MCP tools.
+- **[MCP Server Guide](MCP-Server-Guide)** — JSON-RPC 2.0 `stdio` setup (`mcp.json`, Smithery), policy-first schema validation (`-32003` before `-32602`), `guap/rollback` compensating restore, safe agent workflow, and all 9 MCP tools.

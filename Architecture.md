@@ -11,7 +11,7 @@ flowchart LR
     CORE["robocopy2rust-core<br/>Model, Quoting, Parsers, Validator,<br/>Exit Codes, Presets, Profiles"]
     RUNNER["robocopy2rust-runner<br/>Host Env, CREATE_NO_WINDOW Runner,<br/>Output Parser, CancelToken, SHA-256"]
     REPORT["robocopy2rust-report<br/>Air-gapped HTML / JSON / MD,<br/>Legacy Log Importer"]
-    MCP["robocopy2rust-mcp<br/>JSON-RPC 2.0 stdio Server<br/>9 Tools + Safety Guard"]
+    MCP["robocopy2rust-mcp<br/>JSON-RPC 2.0 stdio Server<br/>9 Tools + PolicyGate + Schema + Rollback"]
     CLI["robocopy2rust-cli<br/>11 Subcommands + Dual GUI Launcher"]
     WIN32["robocopy2rust-win32<br/>Native WinSafe 0.0.29 GUI<br/>Windows Default"]
     ICED["robocopy2rust-iced<br/>Iced 0.14 Cross-Platform GUI<br/>Linux, macOS, Windows"]
@@ -92,6 +92,6 @@ Process execution and real-time output parsing crate (`crates/robocopy2rust-runn
 ## 3. `robocopy2rust-report`, `robocopy2rust-mcp`, `robocopy2rust-cli` & GUIs
 
 - **`robocopy2rust-report`**: Emits self-contained offline HTML (inline CSS + JS filter + dark/light toggle), schema-versioned JSON (`robocopy2rust.audit.v1`), and Markdown reports, plus imports legacy UTF-8/UTF-16 Robocopy logs. See [Reports, .rcj & Script Exports](Reports-and-Job-Exports).
-- **`robocopy2rust-mcp`**: Exposes 9 JSON-RPC 2.0 tools over `stdio` (`2024-11-05`) with strict destructive safety checks. See [MCP Server Guide](MCP-Server-Guide).
+- **`robocopy2rust-mcp`**: Exposes 9 JSON-RPC 2.0 tools over `stdio` (`2024-11-05`) backed by `guap_mcp::PolicyGate` (`ReadOnlyOnly` default, `DryRunOnly`, `AllowMutating`, `forensic_lock`, `protected_roots`), policy-first JSON Schema validation (`validate_against_schema`), `RollbackSnapshot` emission, and `guap/rollback` compensating restore (`capabilities.experimental.guapRollback = true`). See [MCP Server Guide](MCP-Server-Guide).
 - **`robocopy2rust-cli`**: Exposes 11 subcommands plus argumentless GUI launching (`robocopy2rust-win32` default on Windows; `robocopy2rust-iced` on Linux/macOS or via `--iced`). See [CLI Reference](CLI-Reference).
 - **`robocopy2rust-win32` & `robocopy2rust-iced`**: Twin pure-Rust desktop consoles covered in [Dual-GUI Guide](Dual-GUI-Guide).
