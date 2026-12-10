@@ -82,7 +82,7 @@ Flags capable of deleting destination or source files — **`/MIR`**, **`/PURGE`
 - **Atomic Profile & History Persistence:** `ProfileStore` writes JSON payloads to a `.json.tmp` sibling file before renaming over `profiles.json` / `history.json`, preventing file corruption on crash or power loss.
 - **Logging Hygiene:** All `tracing` diagnostics target `stderr` (or `--log-file`) so `stdout` stays uncorrupted for `--json` CLI pipelines and `stdio` JSON-RPC MCP transports.
 
-### Reporting Security Issues ([SECURITY.md](https://github.com/adpaolucci/robocopy2rust/blob/main/SECURITY.md))
+### Reporting Security Issues ([SECURITY.md](https://github.com/TitanHold/robocopy2rust/blob/main/SECURITY.md))
 Do **not** disclose command-injection, quoting, or destructive-guard bypasses via public GitHub Issues. Submit reports privately via GitHub Private Vulnerability Reporting:
-- <https://github.com/adpaolucci/robocopy2rust/security/advisories/new>
+- <https://github.com/TitanHold/robocopy2rust/security/advisories/new>
 - Target acknowledgment SLA: **within 48 hours**.

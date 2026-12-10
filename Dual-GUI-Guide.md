@@ -6,7 +6,7 @@
 
 ## Launching the Desktop Consoles
 
-Running `robocopy2rust` with no subcommand—or running `robocopy2rust gui`—selects the appropriate binary automatically via `launch_gui` in [crates/robocopy2rust-cli/src/main.rs](https://github.com/adpaolucci/robocopy2rust/blob/main/crates/robocopy2rust-cli/src/main.rs):
+Running `robocopy2rust` with no subcommand—or running `robocopy2rust gui`—selects the appropriate binary automatically via `launch_gui` in [crates/robocopy2rust-cli/src/main.rs](https://github.com/TitanHold/robocopy2rust/blob/main/crates/robocopy2rust-cli/src/main.rs):
 
 | Invocation | Windows Behavior | Linux / macOS Behavior |
 | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ Engineered specifically for Windows desktops, elevated Administrator sessions, V
 
 ### Technical Highlights
 - **Zero-GPU Architecture:** Built directly on real Win32 `HWND` Common Controls (`WindowMain`, `HMENU`, `Tab`, `TabPage`, `Edit`, `CheckBox`, `ComboBox`, `Button`, `ListView`, `ProgressBar`, `StatusBar`)—zero custom GPU shaders, zero WebView2, zero external DLLs.
-- **Manifest & DPI Support ([app.manifest](https://github.com/adpaolucci/robocopy2rust/blob/main/crates/robocopy2rust-win32/app.manifest), [build.rs](https://github.com/adpaolucci/robocopy2rust/blob/main/crates/robocopy2rust-win32/build.rs)):**
+- **Manifest & DPI Support ([app.manifest](https://github.com/TitanHold/robocopy2rust/blob/main/crates/robocopy2rust-win32/app.manifest), [build.rs](https://github.com/TitanHold/robocopy2rust/blob/main/crates/robocopy2rust-win32/build.rs)):**
   - Links `Microsoft.Windows.Common-Controls` v6 (`6.0.0.0`) for native Windows visual styles.
   - Declares `<dpiAwareness>PerMonitorV2</dpiAwareness>` (plus `<dpiAware>true/pm</dpiAware>`).
   - Embedded cleanly on both **MSVC** (`/MANIFEST:EMBED` + `/MANIFESTINPUT:app.manifest`) and **GNU/MinGW** (`app.rc` compiled with `x86_64-w64-mingw32-windres` or `windres`).

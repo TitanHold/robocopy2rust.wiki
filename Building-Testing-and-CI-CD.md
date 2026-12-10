@@ -22,7 +22,7 @@
 ## Local Build & Verification Commands
 
 ```powershell
-git clone https://github.com/adpaolucci/robocopy2rust.git
+git clone https://github.com/TitanHold/robocopy2rust.git
 cd robocopy2rust
 
 # 1. Enforce formatting
@@ -39,9 +39,9 @@ cargo build --workspace --release
 ```
 
 ### Compiler & Linker Configuration
-- **Release Profile ([Cargo.toml](https://github.com/adpaolucci/robocopy2rust/blob/main/Cargo.toml)):** `opt-level = 3`, `lto = "thin"`, `codegen-units = 1`, `panic = "abort"`, `strip = true`.
+- **Release Profile ([Cargo.toml](https://github.com/TitanHold/robocopy2rust/blob/main/Cargo.toml)):** `opt-level = 3`, `lto = "thin"`, `codegen-units = 1`, `panic = "abort"`, `strip = true`.
 - **Dev Profile Optimization:** `clap`, `clap_builder`, and `clap_derive` compile at `opt-level = 2` even in debug builds for snappy CLI responsiveness.
-- **Windows Stack Size ([.cargo/config.toml](https://github.com/adpaolucci/robocopy2rust/blob/main/.cargo/config.toml)):** Sets a 16 MiB stack (`16777216` bytes) for both `msvc` and `gnu` Windows targets.
+- **Windows Stack Size ([.cargo/config.toml](https://github.com/TitanHold/robocopy2rust/blob/main/.cargo/config.toml)):** Sets a 16 MiB stack (`16777216` bytes) for both `msvc` and `gnu` Windows targets.
 - **Unsafe Code Gate & Binary Hardening:** Every workspace crate except `robocopy2rust-win32` enforces `#![forbid(unsafe_code)]`, and `x86_64-pc-windows-msvc` release builds inject `RUSTFLAGS="-C link-arg=/STACK:16777216 -C control-flow-guard=on -C link-arg=/CETCOMPAT"`.
 
 ---
@@ -66,22 +66,22 @@ Workspace tests pass cleanly (`cargo test --workspace`) across all 7 crates:
 
 ## GitHub Actions CI, CodeQL, `cargo-deny` & Release Automation
 
-### Continuous Integration ([.github/workflows/ci.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/ci.yml))
+### Continuous Integration ([.github/workflows/ci.yml](https://github.com/TitanHold/robocopy2rust/blob/main/.github/workflows/ci.yml))
 Triggered on every `push` and `pull_request` to `main` (with workflow `concurrency` `cancel-in-progress: true`) across **`ubuntu-latest`**, **`windows-latest`**, and **`macos-latest`** (alongside automated GitHub **CodeQL** security scanning on `main`):
 1. `cargo fmt --all -- --check` *(gated on `ubuntu-latest`)*
 2. `cargo clippy --workspace --all-targets -- -D warnings`
 3. `cargo test --workspace --verbose`
 4. `cargo build --workspace --release` *(runs on Linux & Windows; macOS universal binaries built in `release.yml`)*
 5. **`deny` job (`EmbarkStudios/cargo-deny-action@v2`):** Enforces `deny.toml` (`check advisories bans licenses sources`) on every push and PR.
-6. **CodeQL Security Scanning ([.github/workflows/codeql.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/codeql.yml)):** Automated GitHub CodeQL static analysis covering Rust source code and GitHub Actions workflows on pushes, pull requests, and weekly schedules.
+6. **CodeQL Security Scanning ([.github/workflows/codeql.yml](https://github.com/TitanHold/robocopy2rust/blob/main/.github/workflows/codeql.yml)):** Automated GitHub CodeQL static analysis covering Rust source code and GitHub Actions workflows on pushes, pull requests, and weekly schedules.
 
 ### Multi-Platform Policy G10 Release Pipeline & Distribution (`packaging/`)
-- **Workflow ([.github/workflows/release.yml](https://github.com/adpaolucci/robocopy2rust/blob/main/.github/workflows/release.yml)):** Governed by **GUAP Policy G10** (`YYYY.MM.DD-<h4 >` UTC date + 4-character lowercase commit SHA Git tags; Cargo SemVer `YYYY.M.D+<h4 >`) or manual `workflow_dispatch` with protected `release-approval` environments; packages **`x86_64-pc-windows-msvc`** (`.zip`, built with `/STACK:16777216` + CFG + `/CETCOMPAT`), **`x86_64-unknown-linux-gnu`** (`.tar.gz`), **`aarch64-apple-darwin`** (`.tar.gz`), and **`x86_64-apple-darwin`** (`.tar.gz`), each bundling binaries, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`, and `SBOM-crates.txt` (`cargo tree --workspace --locked`) alongside per-archive `.sha256` and consolidated `SHA256SUMS.txt` via `softprops/action-gh-release@v3`.
-- **Published Release:** [`v0.1.0`](https://github.com/adpaolucci/robocopy2rust/releases/tag/v0.1.0) is live with verified checksums and ready-to-submit **WinGet** & **Homebrew** manifests under [`packaging/`](https://github.com/adpaolucci/robocopy2rust/tree/main/packaging).
+- **Workflow ([.github/workflows/release.yml](https://github.com/TitanHold/robocopy2rust/blob/main/.github/workflows/release.yml)):** Governed by **GUAP Policy G10** (`YYYY.MM.DD-<h4 >` UTC date + 4-character lowercase commit SHA Git tags; Cargo SemVer `YYYY.M.D+<h4 >`) or manual `workflow_dispatch` with protected `release-approval` environments; packages **`x86_64-pc-windows-msvc`** (`.zip`, built with `/STACK:16777216` + CFG + `/CETCOMPAT`), **`x86_64-unknown-linux-gnu`** (`.tar.gz`), **`aarch64-apple-darwin`** (`.tar.gz`), and **`x86_64-apple-darwin`** (`.tar.gz`), each bundling binaries, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`, and `SBOM-crates.txt` (`cargo tree --workspace --locked`) alongside per-archive `.sha256` and consolidated `SHA256SUMS.txt` via `softprops/action-gh-release@v3`.
+- **Published Release:** [`v0.1.0`](https://github.com/TitanHold/robocopy2rust/releases/tag/v0.1.0) is live with verified checksums and ready-to-submit **WinGet** & **Homebrew** manifests under [`packaging/`](https://github.com/TitanHold/robocopy2rust/tree/main/packaging).
 
 ---
 
-## Contributing Invariants ([CONTRIBUTING.md](https://github.com/adpaolucci/robocopy2rust/blob/main/CONTRIBUTING.md))
+## Contributing Invariants ([CONTRIBUTING.md](https://github.com/TitanHold/robocopy2rust/blob/main/CONTRIBUTING.md))
 1. **Safety First:** Preserve Dry-Run (`/L`) workflows and explicit confirmation gates around `/MIR`, `/PURGE`, `/MOVE`, and `/MOV` across Win32 GUI, Iced GUI, CLI, and MCP.
 2. **100% Pure Rust UI/Engine:** Keep all GUI rendering, parsing, validation, and report generation pure Rust (only wrapping `robocopy.exe` for transfer execution).
 3. **Quoting Integrity:** Never allow trailing backslashes to escape closing double quotes (`C:\` → `"C:\\"`, non-root `C:\foo\` → `"C:\foo"`).

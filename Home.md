@@ -4,7 +4,7 @@
 
 Welcome to the official documentation hub for **`robocopy2rust`** — a **100% pure-Rust desktop GUI wrapper, bidirectional command/`.rcj` job orchestrator, streaming telemetry runner, air-gapped audit reporter, CLI, and Model Context Protocol (MCP) server** for Microsoft **Robocopy** (`robocopy.exe`).
 
-- **Repository:** <https://github.com/adpaolucci/robocopy2rust>
+- **Repository:** <https://github.com/TitanHold/robocopy2rust>
 - **Ecosystem Hub:** <https://guap.ca/robocopy2rust/> (part of the GUAP ecosystem)
 - **Current Version:** `0.1.0` (`Rust 2024 Edition`, requires Rust `1.89+`)
 - **License:** Apache-2.0

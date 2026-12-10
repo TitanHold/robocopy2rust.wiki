@@ -20,7 +20,7 @@
 ---
 
 ### Project Links
-- [Main Repository](https://github.com/adpaolucci/robocopy2rust)
+- [Main Repository](https://github.com/TitanHold/robocopy2rust)
 - [Project Hub (`guap.ca`)](https://guap.ca/robocopy2rust/)
-- [Releases & Checksums](https://github.com/adpaolucci/robocopy2rust/releases)
-- [Security Advisories](https://github.com/adpaolucci/robocopy2rust/security)
+- [Releases & Checksums](https://github.com/TitanHold/robocopy2rust/releases)
+- [Security Advisories](https://github.com/TitanHold/robocopy2rust/security)
