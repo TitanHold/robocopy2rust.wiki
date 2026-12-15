@@ -1,5 +1,7 @@
 # Building, Testing & CI/CD
 
+> **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
+
 ---
 
 ## Prerequisites
@@ -15,7 +17,7 @@
     libxkbcommon-dev libxkbcommon-x11-dev \
     libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
   ```
-- **macOS (`aarch64-apple-darwin` & `x86_64-apple-darwin`):** Xcode Command Line Tools (`cargo build --workspace --release` links AppKit/Metal automatically).
+- **macOS:** Currently not supported for the time being (supported hosts: Windows `x86_64` and Linux `x86_64`).
 
 ---
 
@@ -60,23 +62,23 @@ Workspace tests pass cleanly (`cargo test --workspace`) across all 7 crates:
 | **`robocopy2rust-win32`** | CLI launch argument + positional `.rcj` parsing, `Win32State` preset application preserving Source/Destination paths (plus embedded `app.ico` icon & PerMonitorV2 manifest) |
 | **`robocopy2rust-iced`** | Preset path preservation & destructive modal guard activation, raw command import + batch queue add/duplicate/remove actions (plus embedded `icon_32x32.rgba` window icon) |
 
-*(Windows-only real `robocopy.exe` tests in `runner` and `mcp` are gated with `#[cfg(windows)]` so Linux and macOS CI runs cleanly.)*
+*(Windows-only real `robocopy.exe` tests in `runner` and `mcp` are gated with `#[cfg(windows)]` so Linux CI runs cleanly.)*
 
 ---
 
 ## GitHub Actions CI, CodeQL, `cargo-deny` & Release Automation
 
 ### Continuous Integration ([.github/workflows/ci.yml](https://github.com/TitanHold/robocopy2rust/blob/main/.github/workflows/ci.yml))
-Triggered on every `push` and `pull_request` to `main` (with workflow `concurrency` `cancel-in-progress: true`) across **`ubuntu-latest`**, **`windows-latest`**, and **`macos-latest`** (alongside automated GitHub **CodeQL** security scanning on `main`):
+Triggered on every `push` and `pull_request` to `main` (with workflow `concurrency` `cancel-in-progress: true`) across **`ubuntu-latest`** and **`windows-latest`** (alongside automated GitHub **CodeQL** security scanning on `main`):
 1. `cargo fmt --all -- --check` *(gated on `ubuntu-latest`)*
 2. `cargo clippy --workspace --all-targets -- -D warnings`
 3. `cargo test --workspace --verbose`
-4. `cargo build --workspace --release` *(runs on Linux & Windows; macOS universal binaries built in `release.yml`)*
+4. `cargo build --workspace --release` *(runs on Linux & Windows; macOS is currently not supported for the time being)*
 5. **`deny` job (`EmbarkStudios/cargo-deny-action@v2`):** Enforces `deny.toml` (`check advisories bans licenses sources`) on every push and PR.
 6. **CodeQL Security Scanning ([.github/workflows/codeql.yml](https://github.com/TitanHold/robocopy2rust/blob/main/.github/workflows/codeql.yml)):** Automated GitHub CodeQL static analysis covering Rust source code and GitHub Actions workflows on pushes, pull requests, and weekly schedules.
 
 ### Multi-Platform Policy G10 Release Pipeline & Distribution (`packaging/`)
-- **Workflow ([.github/workflows/release.yml](https://github.com/TitanHold/robocopy2rust/blob/main/.github/workflows/release.yml)):** Governed by **GUAP Policy G10** (`YYYY.MM.DD-<h4 >` UTC date + 4-character lowercase commit SHA Git tags; Cargo SemVer `YYYY.M.D+<h4 >`) or manual `workflow_dispatch` with protected `release-approval` environments; packages **`x86_64-pc-windows-msvc`** (`.zip`, built with `/STACK:16777216` + CFG + `/CETCOMPAT`), **`x86_64-unknown-linux-gnu`** (`.tar.gz`), **`aarch64-apple-darwin`** (`.tar.gz`), and **`x86_64-apple-darwin`** (`.tar.gz`), each bundling binaries, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`, and `SBOM-crates.txt` (`cargo tree --workspace --locked`) alongside per-archive `.sha256` and consolidated `SHA256SUMS.txt` via `softprops/action-gh-release@v3`.
+- **Workflow ([.github/workflows/release.yml](https://github.com/TitanHold/robocopy2rust/blob/main/.github/workflows/release.yml)):** Governed by **GUAP Policy G10** (`YYYY.MM.DD-<h4 >` UTC date + 4-character lowercase commit SHA Git tags; Cargo SemVer `YYYY.M.D+<h4 >`) or manual `workflow_dispatch` with protected `release-approval` environments; packages **`x86_64-pc-windows-msvc`** (`.zip`, built with `/STACK:16777216` + CFG + `/CETCOMPAT`) and **`x86_64-unknown-linux-gnu`** (`.tar.gz`) — macOS is currently not supported for the time being, each bundling binaries, `README.md`, `LICENSE`, `NOTICE`, `CHANGELOG.md`, and `SBOM-crates.txt` (`cargo tree --workspace --locked`) alongside per-archive `.sha256` and consolidated `SHA256SUMS.txt` via `softprops/action-gh-release@v3`.
 - **Published Release:** [`v0.1.0`](https://github.com/TitanHold/robocopy2rust/releases/tag/v0.1.0) is live with verified checksums and ready-to-submit **WinGet** & **Homebrew** manifests under [`packaging/`](https://github.com/TitanHold/robocopy2rust/tree/main/packaging).
 
 ---

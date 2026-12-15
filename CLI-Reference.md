@@ -1,6 +1,6 @@
 # CLI Reference (`robocopy2rust`)
 
-`robocopy2rust.exe` (Windows) / `robocopy2rust` (Linux/macOS) is the unified command-line entry point (`crates/robocopy2rust-cli/src/main.rs`). Invoking it with **no subcommand** automatically launches the platform default GUI (`robocopy2rust-win32.exe` on Windows, `robocopy2rust-iced` on Linux/macOS).
+`robocopy2rust.exe` (Windows) / `robocopy2rust` (Linux) is the unified command-line entry point (`crates/robocopy2rust-cli/src/main.rs`). Invoking it with **no subcommand** automatically launches the platform default GUI (`robocopy2rust-win32.exe` on Windows, `robocopy2rust-iced` on Linux).
 
 ---
 
@@ -125,7 +125,7 @@ Starts the JSON-RPC 2.0 `stdio` Model Context Protocol server (`robocopy2rust_mc
 
 ### 11. `gui` — Launch Desktop GUI
 ```powershell
-robocopy2rust gui                  # Win32/WinSafe on Windows; Iced on Linux/macOS
+robocopy2rust gui                  # Win32/WinSafe on Windows; Iced on Linux
 robocopy2rust gui --iced           # Force Iced cross-platform GUI on Windows
 robocopy2rust gui --source "C:\A" --dest "D:\B" --profile "Nightly Docs"
 ```

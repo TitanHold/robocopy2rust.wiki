@@ -8,7 +8,7 @@
 
 Running `robocopy2rust` with no subcommand—or running `robocopy2rust gui`—selects the appropriate binary automatically via `launch_gui` in [crates/robocopy2rust-cli/src/main.rs](https://github.com/TitanHold/robocopy2rust/blob/main/crates/robocopy2rust-cli/src/main.rs):
 
-| Invocation | Windows Behavior | Linux / macOS Behavior |
+| Invocation | Windows Behavior | Linux Behavior |
 | :--- | :--- | :--- |
 | `robocopy2rust` *(no args)* | Launches **`robocopy2rust-win32.exe`** (falls back to `robocopy2rust-iced.exe` only if `win32` isn't present and `iced` is) | Launches **`robocopy2rust-iced`** |
 | `robocopy2rust gui` | Same as above (**Win32 default**) | Launches **`robocopy2rust-iced`** |
@@ -61,7 +61,7 @@ Engineered specifically for Windows desktops, elevated Administrator sessions, V
 
 ## 2. Cross-Platform Console: `robocopy2rust-iced` (Iced `0.14`)
 
-Consistent, modern retained-mode UI built on **Elm MVU** (`App::new`, `App::update`, `App::view`, `App::subscription`) for **Linux, macOS, and Windows**.
+Consistent, modern retained-mode UI built on **Elm MVU** (`App::new`, `App::update`, `App::view`, `App::subscription`) for **Windows and Linux**.
 
 ### Technical Highlights
 - **Renderer Resilience (`wgpu` + `tiny-skia`):** Uses hardware-accelerated `wgpu` by default and includes Iced's `tiny-skia` CPU software rasterizer fallback automatically if GPU drivers are missing or disabled (`ICED_BACKEND=tiny-skia`).
@@ -86,7 +86,7 @@ Consistent, modern retained-mode UI built on **Elm MVU** (`App::new`, `App::upda
 
 | Capability | `robocopy2rust-win32` (WinSafe) | `robocopy2rust-iced` (Iced 0.14) |
 | :--- | :---: | :---: |
-| **Target OS Support** | Windows only | Linux, macOS, Windows |
+| **Target OS Support** | Windows only | Windows, Linux |
 | **GPU / RDP Requirement** | None (native GDI/ComCtl v6) | `wgpu` + `tiny-skia` CPU fallback |
 | **All Windows 10/11 Switches** | Full parity | Full parity |
 | **8 Presets (Path-Preserving)** | Yes | Yes |

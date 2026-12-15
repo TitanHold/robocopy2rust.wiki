@@ -13,7 +13,7 @@ This page captures the research, architectural trade-offs, and evolution behind 
 3. **Dual-GUI Architecture Adoption (Commit `faa9b89`) — `winsafe` + `iced`:**
    Because `core`, `runner`, and `report` were already 100% UI-agnostic, `robocopy2rust-gui` was replaced cleanly by two specialized frontends:
    - **`robocopy2rust-win32`** (`winsafe 0.0.29`) as the zero-GPU native Windows default.
-   - **`robocopy2rust-iced`** (`iced 0.14` with `wgpu` + `tiny-skia`) as the standardized cross-platform UI for **Linux, macOS, and Windows** (`robocopy2rust gui --iced`).
+   - **`robocopy2rust-iced`** (`iced 0.14` with `wgpu` + `tiny-skia`) as the standardized cross-platform UI for **Windows and Linux** (`robocopy2rust gui --iced`).
 
 ---
 
@@ -42,7 +42,7 @@ Other notable pure-Rust efforts evaluated but deferred due to pre-1.0/alpha matu
 
 ## Why Dual `WinSafe` + `Iced 0.14` Won for `robocopy2rust`
 
-Combining **WinSafe** on Windows with **Iced 0.14** cross-platform solves the classic dilemma where single-toolkit choices compromise either Windows Server RDP/admin safety or Linux/macOS parity:
+Combining **WinSafe** on Windows with **Iced 0.14** cross-platform solves the classic dilemma where single-toolkit choices compromise either Windows Server RDP/admin safety or Linux parity:
 
 1. **Zero Compromise on Windows (`robocopy2rust-win32` via `winsafe 0.0.29`):**
    - Pure MIT license.
@@ -51,7 +51,7 @@ Combining **WinSafe** on Windows with **Iced 0.14** cross-platform solves the cl
    - Backed by Win32 APIs that Microsoft maintains with multi-decade binary compatibility.
 2. **Zero Compromise Cross-Platform (`robocopy2rust-iced` via `iced 0.14`):**
    - Pure MIT, 100% Rust 2024 architecture with clean Elm MVU state isolation.
-   - Compiles natively on `x86_64-unknown-linux-gnu`, `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-pc-windows-msvc`, and `x86_64-pc-windows-gnu`.
-   - Includes **both** `wgpu` GPU rendering and `tiny-skia` software rendering, eliminating OpenGL 1.1/VM driver crashes while delivering identical UI behavior on Windows (`--iced`), macOS, and Linux.
+   - Compiles natively on `x86_64-unknown-linux-gnu`, `x86_64-pc-windows-msvc`, and `x86_64-pc-windows-gnu`.
+   - Includes **both** `wgpu` GPU rendering and `tiny-skia` software rendering, eliminating OpenGL 1.1/VM driver crashes while delivering identical UI behavior on Windows (`--iced`) and Linux.
 3. **Zero Duplicated Core Logic:**
    All quoting, command parsing, `.rcj` UTF-16LE/UTF-8 handling, 16-rule validation, bitmask exit decoding, preset definitions, profile/history JSON persistence, process orchestration, and audit reporting live once in `core`, `runner`, and `report`.

@@ -10,13 +10,15 @@ Welcome to the official documentation hub for **`robocopy2rust`** — a **100% p
 - **Current Version:** `0.1.0` (`Rust 2024 Edition`, requires Rust `1.89+`)
 - **License:** Apache-2.0
 
+> **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
+
 ---
 
 ## Core Design Goals
 
 1. **Zero Heavy Runtimes:** No Electron, no WebView2/Chromium, no Node.js, and no `.NET` Framework runtime.
 2. **Maximum Windows Admin, VM & Server RDP Safety:** Ships **`robocopy2rust-win32`** on native **WinSafe `0.0.29`** Win32 Common Controls — requiring zero GPU/OpenGL hardware acceleration and zero external C/C++ UI runtimes when run elevated as Administrator or over Windows Server RDP.
-3. **Full Cross-Platform Parity:** Ships **`robocopy2rust-iced`** on **Iced `0.14`** (`wgpu` + `tiny-skia` CPU fallback) across **Linux, macOS, and Windows** (`robocopy2rust gui --iced`), so engineers can design, parse, validate, convert `.rcj`/`.bat`/`.ps1`/`schtasks`, and audit Robocopy logs identically on any OS.
+3. **Full Cross-Platform Parity:** Ships **`robocopy2rust-iced`** on **Iced `0.14`** (`wgpu` + `tiny-skia` CPU fallback) across **Windows and Linux** (`robocopy2rust gui --iced`), so engineers can design, parse, validate, convert `.rcj`/`.bat`/`.ps1`/`schtasks`, and audit Robocopy logs identically on any OS.
 4. **Safety by Default:** Built-in `/R:3 /W:5` retry defaults (avoiding Robocopy's `1,000,000` retry hang), `CommandLineToArgvW`-safe trailing-backslash quoting, pre-flight conflict validation, Dry-Run (`/L`) previews, and mandatory destructive confirmation guards across GUI, CLI, and MCP.
 
 ---
@@ -26,7 +28,7 @@ Welcome to the official documentation hub for **`robocopy2rust`** — a **100% p
 | Capability | `robocopy2rust` (WinSafe + Iced) | Raw `robocopy.exe` | Legacy GUIs (RoboGUI / ChoEazyCopy) | Ad-hoc PowerShell Scripts |
 | :--- | :--- | :--- | :--- | :--- |
 | **Windows Native & RDP Stability** | **Authentic Win32 (`winsafe`) — zero GPU/OpenGL crash risk over RDP/VMs** | Console only | .NET Framework / WinForms | None |
-| **Cross-Platform Parity** | **Unified Iced 0.14 UI on Linux, macOS, and Windows (`tiny-skia` CPU fallback)** | Windows only | Windows only | PowerShell only |
+| **Cross-Platform Parity** | **Unified Iced 0.14 UI on Windows and Linux (`tiny-skia` CPU fallback)** | Windows only | Windows only | PowerShell only |
 | **Windows 10/11 Switches** | **Full coverage (`/IoMaxSize`, `/IoRate`, `/LFSM`, `/COMPRESS`, `/NOCLONE`, `/SPARSE`)** | Manual flag recall | Partial / dated switches | Manual string concatenation |
 | **Quoting & Trailing `\` Safety** | **Automatic path normalization + `CommandLineToArgvW` backslash doubling** | Easy to break `"C:\dir\"` | Basic quoting | Error-prone string escaping |
 | **Bidirectional `.rcj` & CLI Parser** | **Paste any command or import UTF-8/UTF-16 `.rcj` back into GUI** | Separate `/JOB:` syntax | Export only or partial | None |
@@ -42,17 +44,17 @@ Measured Windows `x86_64` release binary outputs (`cargo build --workspace --rel
 
 | Binary | Role | Platforms | Release Size (Windows) |
 | :--- | :--- | :--- | ---: |
-| `robocopy2rust` (`.exe`) | Unified CLI, job orchestrator, MCP subcommand, & default GUI launcher | Windows, Linux, macOS | `3,461,120 B` (~3.30 MiB) |
+| `robocopy2rust` (`.exe`) | Unified CLI, job orchestrator, MCP subcommand, & default GUI launcher | Windows, Linux | `3,461,120 B` (~3.30 MiB) |
 | `robocopy2rust-win32.exe` | Native zero-GPU Win32 Common Controls GUI via **WinSafe `0.0.29`** | Windows (default GUI) | `2,918,912 B` (~2.78 MiB) |
-| `robocopy2rust-iced` (`.exe`) | Cross-platform **Iced `0.14`** desktop GUI (`wgpu` + `tiny-skia` fallback) | Linux, macOS, Windows (`--iced`) | `11,239,936 B` (~10.72 MiB) |
-| `robocopy2rust-mcp` (`.exe`) | Standalone JSON-RPC 2.0 `stdio` Model Context Protocol (MCP) server | Windows, Linux, macOS | `2,797,056 B` (~2.67 MiB) |
+| `robocopy2rust-iced` (`.exe`) | Cross-platform **Iced `0.14`** desktop GUI (`wgpu` + `tiny-skia` fallback) | Windows, Linux (`--iced`) | `11,239,936 B` (~10.72 MiB) |
+| `robocopy2rust-mcp` (`.exe`) | Standalone JSON-RPC 2.0 `stdio` Model Context Protocol (MCP) server | Windows, Linux | `2,797,056 B` (~2.67 MiB) |
 
 ---
 
 ## Quick Start
 
 ```powershell
-# Launch the default GUI (robocopy2rust-win32 on Windows; robocopy2rust-iced on Linux/macOS)
+# Launch the default GUI (robocopy2rust-win32 on Windows; robocopy2rust-iced on Linux)
 robocopy2rust
 
 # Launch the cross-platform Iced UI explicitly on Windows
@@ -77,7 +79,7 @@ robocopy2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 7-crate dependency graph, `RobocopyJob` data model, Windows quoting engine, live streaming runner, and persistence store.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, the workspace test suite (including real host `robocopy.exe` tests and MCP schema/rollback verification), GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Windows/Linux dependencies, the workspace test suite (including real host `robocopy.exe` tests and MCP schema/rollback verification), GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest/resources, live console relay, batch queue, and Iced/WinSafe parity matrix.
