@@ -12,6 +12,16 @@ Welcome to the official documentation hub for **`robocopy2rust`** — a **100% p
 
 > **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
 
+<!-- GUAP-ALPHA-START -->
+## v1 Alpha Pre-Release & Screenshots
+
+- **Initial v1 Alpha Release (`2026.12.15-7a69`)**: [Robocopy2Rust v1 Alpha (2026.12.15-7a69)](https://github.com/TitanHold/robocopy2rust/releases/tag/2026.12.15-7a69) *(Windows `x86_64` static CRT + Linux `x86_64`; macOS not currently supported; Windows Sandbox verified `20/20`)*.
+
+| Native Win32 (`robocopy2rust-win32.exe`) | Cross-Platform Iced 0.14 (`robocopy2rust-iced`) |
+| :---: | :---: |
+| ![robocopy2rust Win32 GUI](https://raw.githubusercontent.com/TitanHold/robocopy2rust/main/docs/screenshots/robocopy2rust-win32.png) | ![robocopy2rust Iced GUI](https://raw.githubusercontent.com/TitanHold/robocopy2rust/main/docs/screenshots/robocopy2rust-iced.png) |
+<!-- GUAP-ALPHA-END -->
+
 ---
 
 ## Core Design Goals
