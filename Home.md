@@ -1,5 +1,6 @@
 # `robocopy2rust` Project Wiki
 
+> [!WARNING]
 > **Status: Active Development — Not Ready for Public Use.** This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
 
 Welcome to the official documentation hub for **`robocopy2rust`** — a **100% pure-Rust desktop GUI wrapper, bidirectional command/`.rcj` job orchestrator, streaming telemetry runner, air-gapped audit reporter, CLI, and Model Context Protocol (MCP) server** for Microsoft **Robocopy** (`robocopy.exe`).
@@ -35,7 +36,7 @@ Welcome to the official documentation hub for **`robocopy2rust`** — a **100% p
 
 ---
 
-## Shipped Binaries (Workspace v0.1.0)
+## Workspace Binaries (v0.1.0)
 
 Measured Windows `x86_64` release binary outputs (`cargo build --workspace --release` with `opt-level = 3`, `lto = "thin"`, `strip = true`):
 
