@@ -85,4 +85,4 @@ Flags capable of deleting destination or source files — **`/MIR`**, **`/PURGE`
 ### Reporting Security Issues ([SECURITY.md](https://github.com/TitanHold/robocopy2rust/blob/main/SECURITY.md))
 Do **not** disclose command-injection, quoting, or destructive-guard bypasses via public GitHub Issues. Submit reports privately via GitHub Private Vulnerability Reporting:
 - <https://github.com/TitanHold/robocopy2rust/security/advisories/new>
-- Target acknowledgment SLA: **within 48 hours**.
+- Target acknowledgment SLA: **within 72 hours**.
