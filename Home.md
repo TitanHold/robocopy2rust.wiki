@@ -7,7 +7,7 @@ Welcome to the official documentation hub for **`robocopy2rust`** — a **100% p
 
 - **Repository:** <https://github.com/TitanHold/robocopy2rust>
 - **Ecosystem Hub:** <https://guap.ca/robocopy2rust/> (part of the GUAP ecosystem)
-- **Current Version:** `0.1.0` (`Rust 2024 Edition`, requires Rust `1.89+`)
+- **Current Version:** `0.1.0` (`Rust 2024 Edition`, requires Rust `1.92+`)
 - **License:** Apache-2.0
 
 > **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
@@ -89,7 +89,7 @@ robocopy2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 7-crate dependency graph, `RobocopyJob` data model, Windows quoting engine, live streaming runner, and persistence store.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Windows/Linux dependencies, the workspace test suite (including real host `robocopy.exe` tests and MCP schema/rollback verification), GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.92+` (2024 edition) toolchain setup, Windows/Linux dependencies, the workspace test suite (including real host `robocopy.exe` tests and MCP schema/rollback verification), GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest/resources, live console relay, batch queue, and Iced/WinSafe parity matrix.

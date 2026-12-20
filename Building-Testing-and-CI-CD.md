@@ -6,7 +6,7 @@
 
 ## Prerequisites
 
-- **Rust Toolchain:** `1.89+` supporting **Rust 2024 Edition** (`rustfmt` + `clippy` components installed).
+- **Rust Toolchain:** `1.92+` supporting **Rust 2024 Edition** (`rustfmt` + `clippy` components installed).
 - **Windows:** Builds cleanly on both **`x86_64-pc-windows-msvc`** and **`x86_64-pc-windows-gnu`** (ensure `windres` or `x86_64-w64-mingw32-windres` is on `PATH` for GNU resource compilation in `robocopy2rust-win32`).
 - **Linux (`ubuntu-latest` CI baseline):** Install system font/GUI development headers required by `iced` (`wgpu`/`winit`/`fontconfig`) and `rfd` (`gtk3`):
   ```bash
